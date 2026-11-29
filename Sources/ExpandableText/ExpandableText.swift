@@ -121,10 +121,11 @@ public struct ExpandableText: View {
                     }
                 }
         )
+        // The mask must cover only the final text line. Vertical button padding
+        // would make its measured height erase glyphs on the preceding line.
         .background(
             Text(toggleMeasureText)
                 .font(moreButtonFont ?? font)
-                .padding(.vertical, 6)
                 .padding(.horizontal, 6)
                 .hidden()
                 .readSize { moreTextSize = $0 }
@@ -161,7 +162,6 @@ public struct ExpandableText: View {
             Text(toggleButtonText)
                 .font(moreButtonFont ?? font)
                 .foregroundColor(moreButtonColor)
-                .padding(.vertical, 6)
                 .padding(.horizontal, 6)
                 .background(toggleButtonBackgroundColor)
                 .contentShape(Rectangle())
