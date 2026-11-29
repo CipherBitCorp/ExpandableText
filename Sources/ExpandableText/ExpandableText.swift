@@ -45,6 +45,7 @@ public struct ExpandableText: View {
     internal var lessButtonText: String = "Less"
     internal var moreButtonFont: Font?
     internal var moreButtonColor: Color = .accentColor
+    internal var toggleButtonBackgroundColor: Color = .clear
     internal var expandAnimation: Animation? = nil
     internal var collapseEnabled: Bool = false
     internal var trimMultipleNewlinesWhenTruncated: Bool = true
@@ -162,9 +163,10 @@ public struct ExpandableText: View {
                 .foregroundColor(moreButtonColor)
                 .padding(.vertical, 6)
                 .padding(.horizontal, 6)
-                .background(Color(uiColor: .systemBackground))
+                .background(toggleButtonBackgroundColor)
                 .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
     }
 
     private func textView(lineLimit: Int?) -> some View {

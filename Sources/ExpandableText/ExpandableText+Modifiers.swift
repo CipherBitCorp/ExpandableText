@@ -97,6 +97,15 @@ public extension ExpandableText {
         copy.moreButtonColor = color
         return copy
     }
+
+    /// Sets the background of both the more and less buttons.
+    /// Defaults to clear so the buttons blend with their surrounding surface.
+    func toggleButtonBackgroundColor(_ color: Color) -> Self {
+        var copy = self
+        copy.toggleButtonBackgroundColor = color
+        return copy
+    }
+
     
     /**
      Sets the animation to use when expanding the `ExpandableText` instance.
